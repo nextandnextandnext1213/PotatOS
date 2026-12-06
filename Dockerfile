@@ -2,10 +2,11 @@
 # (Alpine image. Dockerfile.gpu is the Debian/NVENC variant built from the same rootfs/.)
 #
 # Base: linuxserver/webtop (Alpine + XFCE + Selkies streaming + nginx + s6).
-# `latest` tracks upstream security fixes. For reproducible builds, pin a digest:
+# The explicit alpine-xfce tag is required: `latest` is not guaranteed to be
+# the Alpine image, and this Dockerfile uses apk. For reproducible builds, pin a digest:
 #   docker build --build-arg BASE_IMAGE=linuxserver/webtop@sha256:529034b4cb77ac4ba3368b7667b50ebeb0c4b054943981d462c035a56ae4308b .
 # (that digest is the one PotatOS was last tested against, Alpine 3.24 / Selkies 2.x)
-ARG BASE_IMAGE=linuxserver/webtop:latest
+ARG BASE_IMAGE=linuxserver/webtop:alpine-xfce
 FROM ${BASE_IMAGE}
 
 LABEL org.opencontainers.image.title="PotatOS" \
